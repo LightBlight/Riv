@@ -1,24 +1,33 @@
 import type { ClientEvent } from "../util/types.js";
 import { generateWelcomeEmbed, welcomeImage } from "../util/embeds.js";
-import type { GuildMember, Channel } from "discord.js";
-import dotenv from 'dotenv';
+import type { GuildMember, Channel, Role } from "discord.js";
+import env from "../util/env.js";
 
-dotenv.config();
-
-const botTestChannels: string | undefined = process.env.BOT_TEST_CHANNELS;
+const botTestChannels: string = env.channels.TEST_BOTS;
 
 const guildMemberAdd: ClientEvent<'guildMemberAdd'> = {
     once: false,
     name: 'guildMemberAdd',
-    execute(member: GuildMember): void {
-        if (!botTestChannels) {
-            console.log('missing channel! [botTestChannel]');
-            return;
-        }
+    async execute(member: GuildMember): Promise<void> {
         const targetChannel: Channel | undefined = member.client.channels.cache.get(botTestChannels);
 
+        // send Welcome embed
         if (targetChannel && targetChannel.isSendable()) {
-            targetChannel.send({embeds: [generateWelcomeEmbed(member.displayName)], files: [welcomeImage]});
+            targetChannel.send({ embeds: [generateWelcomeEmbed(member.displayName)], files: [welcomeImage] });
+        }
+
+        // add Slugcat role to the new GuildMember;
+        const slugcatRole: Role | undefined = member.guild.roles.cache.find(r => r.name === 'Slugcat');
+        
+        if (slugcatRole) {
+            await member.roles.add(slugcatRole);
+            return;
+        }
+        else {
+            console.log('missing Slugcat role!');
+            return;
         }
     }
 }
+
+export default guildMemberAdd;
