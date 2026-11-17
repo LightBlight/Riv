@@ -1,11 +1,9 @@
 import fs from 'node:fs';
-import dotenv from 'dotenv';
 import { Client, GatewayIntentBits, type ClientEvents } from 'discord.js';
 import { type ClientEvent, _dirname } from './util/types.js';
+import env from './util/env.js';
 
-dotenv.config();
-
-const token: string | undefined = process.env.DISCORD_TOKEN;
+const token: string = env.DS_TOKEN;
 
 // use this later
 const client: Client = new Client({
@@ -13,7 +11,8 @@ const client: Client = new Client({
         GatewayIntentBits.Guilds,
         GatewayIntentBits.GuildMessages,
         GatewayIntentBits.MessageContent,
-        GatewayIntentBits.GuildMembers
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildModeration
     ]
 });
 
@@ -31,7 +30,4 @@ for (const file of eventFiles) {
     }
 }
 
-if (token) {
-    client.login(token);
-    console.log(`Event files -> ${eventFiles.join('; ')}`);
-}
+client.login(token);
