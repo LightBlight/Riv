@@ -6,7 +6,7 @@ export default function help(message: Message, args: string[]): void {
 
     if (args.length !== 0) {
         if (message.channel.isSendable()) {
-            message.reply('comando invalido. `riv help` no requiere argumentos');
+            message.reply('`riv help` does not require args');
             return;
         }
     }

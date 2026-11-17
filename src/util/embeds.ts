@@ -2,14 +2,14 @@ import { EmbedBuilder, AttachmentBuilder } from "discord.js";
 
 const welcomeImage: AttachmentBuilder = new AttachmentBuilder('../assets/rivuletSmoke.jpg');
 const helpFields: string[] = [
-    '`riv help`\tMuestra este embed',
-    '`riv say <texto>`\tRepite aquello que pongas en <texto>',
-    '`riv reply <texto>`\tLo mismo de arriba pero en respuesta'
+    '`riv help`\tDisplay this embed',
+    '`riv say <text>`\tRepeat anything you put in <text>',
+    '`riv reply <text>`\tReplies using <text>'
 ];
 
 export function generateWelcomeEmbed(name: string | null): EmbedBuilder {
     return new EmbedBuilder()
-        .setTitle(`${name ?? 'Unnamed wawa'}, hoal`)
+        .setTitle(`${name ?? 'Unnamed wawa'}, haiw`)
         .setColor('Random')
         .setImage('attachment://rivuletSmoke.jpg')
         .setFooter({ text: 'rivWelcome' });
@@ -17,10 +17,10 @@ export function generateWelcomeEmbed(name: string | null): EmbedBuilder {
 
 export function generateHelpEmbed(): EmbedBuilder {
     return new EmbedBuilder()
-        .setTitle('Ayuda')
+        .setTitle('Helper')
         .setColor('Aqua')
-        .addFields({ name: 'Comandios', value: helpFields.join('\n') })
-        .setFooter({text: 'rivHelp'});
+        .addFields({ name: 'Commands', value: helpFields.join('\n') })
+        .setFooter({ text: 'rivHelp' });
 }
 
 export { welcomeImage }
