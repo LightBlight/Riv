@@ -3,9 +3,8 @@ import 'dotenv/config';
 function required(key: string): string {
     const value: string | undefined = process.env[key.toUpperCase()];
 
-    if (!value){
+    if (!value)
         throw new Error(`Environment variable ${key} not found!`);
-    }
     return value;
 }
 
