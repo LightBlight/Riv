@@ -12,11 +12,11 @@ const env = {
     SAINT: required('saint'),
     ADMIN: required('admin'),
     BOTS: required('bots'),
-    SLUGCAT: required('slugcat'),
+    SLUGCAT: required('member'),
 
     DS_TOKEN: required('discord_token'),
     GH_TOKEN: required('github_token'),
-    
+
     channels: {
         TEST_BOTS: required('bots_test_channel')
     }
